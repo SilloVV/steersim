@@ -16,8 +16,8 @@
 - 1. Avec la téléopération : contrôle du véhicule avec la manette 
 [📌 cliquez-ici pour plus de détail sur la Téléopération](#ii-contrôle-avec-manette))
 - 2. Avec téléopération en collecte de données pour la création du dataset
-[📌 cliquez-ici pour plus de détail sur la collecte des données](#iii-collecte-des-donnees-pour-l-entrainement)
--> [Documents pour d'infos sur la collecte des données ](/Compte_rendu_de_collecte.pdf)
+[📌 cliquez-ici pour plus de détail sur la collecte des données](#iii-collecte-des-donnees-pour-l-entrainement)  
+-> [Documents pour plus d'infos sur la collecte des données ](/Compte_rendu_de_collecte.pdf)
 - 3. En contrôle de la distance au chemin par PID grâce au noeud path_follower.py (`ros2 launch iliar_solution pid.launch.xml') 
 - 4. En autopilotage : véhicule contrôlé par le modèle 
 [📌 cliquez-ici pour plus de détail sur l'utilisation du contrôleur](#principe-du-contrôleur)
