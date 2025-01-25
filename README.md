@@ -131,6 +131,17 @@ Il ne reste plus qu'à créer un fichier de lancement /launch/iliar_record.launc
 
 ## IV. Entraînement
 
+## Principe 
+Concernant l'entrainement, nous utilisons une template de code pytorch modulaire 'https://github.com/jeremyfix/pytorch_template_code'.
+Cela ne permet de mettre en place :
+- Des dataloaders : Validation et entrainement 
+- Un modèle basé sur des CNN
+- Choisir une fonction de perte et un optimiseur adapté avec les hyperparamètres associés dans un fichier config.yaml
+- Une adaptation des entrées et sorties du modèles pour l'entrainement et la validation
+- D'utiliser une palteforme wandb pour suivre les métriques d'entrainement 
+- Un script de soumission slurm qui permet de lancer l'entrainement sur un cluster distant 
+
+
 ## V. Mettre en place un contrôleur afin d'appliquer une conduite autonome à l'aide du modèle entrainé et un multi-plexeur pour avoir la possibilité de contrôler le véhicule par téléopération en cas de problème.
 
 ### Principe du contrôleur
