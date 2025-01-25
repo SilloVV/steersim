@@ -37,8 +37,8 @@
 #### [II. Contrôle du véhicule dans la simulation à l'aide d'un controller (Mise en place d'une téléopération)](#ii-contrôle-avec-manette)
 #### [III. Collecte des données pour l'entrainement](#iii-collecte-des-donnees-pour-l-entrainement)
 #### [IV. Mise en oeuvre de l'entrainement](#iv-entraînement)
-#### [V. Multiplexeur de commande pour conduite autonome et téléopération](#v-multiplexeur-de-commande-pour-conduite-autonome-et-téléopération)
-#### [VI. Evaluation du conrôleur avec de quantifier la précision et robustesse de notre application](#vi-evaluation-du-conrôleur-avec-de-quantifier-la-précision-et-robustesse-de-notre-application)
+#### [V. Multiplexeur de commande pour conduite autonome et téléopération](#v-mettre-en-place-un-contrôleur-afin-dappliquer-une-conduite-autonome-à-laide-du-modèle-entrainé-et-un-multi-plexeur-pour-avoir-la-possibilité-de-contrôler-le-véhicule-par-téléopération-en-cas-de-problème)
+#### [VI. Evaluation du conrôleur avec de quantifier la précision et robustesse de notre application](#vi-evaluation-du-contrôleur)
 
 ## I. Configuation de la simulation 
 ### Principe
@@ -206,7 +206,7 @@ En fonction du temps écoulé depuis la dernière commande de téléopération, 
 Nous créeons un fichier de lancement `autopilot_teleop.launch.xml' qui lance la simulation, le noeud de téléopération, le noeud du contrôleur et le noeud ddu multiplexeur
 - Avec la commande `ros2 launch iliar_solution autopilot_teleop.launch.xml`
 
-## Evaluation du contrôleur
+## VI. Evaluation du contrôleur
 
 ### Calcul de la distance entre le véhicule et le chemin 
 Ce module calcule la distance entre le robot et un chemin défini par une séquence de points de contrôle. La distance est calculée entre la position actuelle du robot et le segment reliant les deux points les plus proches du chemin, puis publiée sur un topic ROS `/dist_to_path`.
