@@ -1,0 +1,44 @@
+<launch>
+	<!-- argument world -->
+    <arg name="world" default="road.world"/>
+
+
+	<!-- Lancer la simulation -->
+    <include file="$(find-pkg-share iliar_gazebo)/launch/simulation.launch.xml">
+	    <arg name="gazebo_gui" value="true"/>
+            <arg name="world" value="$(var world)"/>
+    </include>
+	<!-- Lancer la configuration rviz -->
+    <include file="$(find-pkg-share iliar_solution)/launch/rviz_gui.launch.xml" />
+    
+    <!-- Lancer le noeud path_publisher : extrait la route du fichier gazebo -->
+    <node pkg="iliar_solution" exec="path_publisher" name="path_publisher" args="$(var world)"/>
+	
+    <!-- Lancer le noeud path_dilater: créer une zone autour du chemin -->	
+    <node pkg="iliar_solution" exec="path_dilater" name="path_dilater_track">
+        <param name="~offset" value="3.75"/>
+        <remap from="in_path" to="/road_path"/>
+        <remap from="out_path" to="/lanes/track"/>
+    </node>
+    
+    
+
+    <!-- Lancer le noeud DistToPath: distance du véhicule au centre du chemin-->
+    <node pkg="iliar_solution" exec="dist_to_path" name="dist_to_path" output="screen">
+        <param name="base_frame" value="base_link" />
+        <param name="signed_distance" value="False" />
+    </node>
+
+    <!-- lancer le noeud PID -->
+    <node pkg="iliar_solution" exec="path_follower" name="pid" output="screen">
+        <param name="Kp" value="0.02"/>
+        <param name="Ki" value="1.5"/>
+        <param name="Kd" value="0.6"/>
+        <remap from="dist" to="/dist_to_path"/>
+        <remap from="throttle" to="/audibot/throttle_cmd"/>
+        <remap from="steering" to="/audibot/steering_cmd"/>
+    </node>
+    	
+
+
+</launch>

@@ -1,0 +1,13 @@
+<launch>
+	<!-- argument world -->
+    <arg name="world" default="road.world"/>
+
+	<!-- Lancer la simulation -->
+    <include file="$(find-pkg-share iliar_gazebo)/launch/simulation.launch.xml">
+	    <arg name="gazebo_gui" value="true"/>
+            <arg name="world" value="$(var world)"/>
+    </include>
+	<!-- Lancer la configuration rviz -->
+    <include file="$(find-pkg-share iliar_solution)/launch/rviz_gui.launch.xml" />
+</launch>
+

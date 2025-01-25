@@ -1,0 +1,20 @@
+<launch>
+	<!-- argument world -->
+    <arg name="world" default="road.world"/>
+    <arg name="onnx_filename" default="/home/profil/chiadmi2u/salwa/iliar_solution/iliar_solution/models/dummy_model.onnx"/>
+
+
+	<!-- Lancer la simulation -->
+    <include file="$(find-pkg-share iliar_gazebo)/launch/simulation.launch.xml">
+	    <arg name="gazebo_gui" value="true"/>
+            <arg name="world" value="$(var world)"/>
+    </include>
+	<!-- Lancer la configuration rviz -->
+    <include file="$(find-pkg-share iliar_solution)/launch/rviz_gui.launch.xml" />
+
+    <!-- Lancer le noeud AutopilotNode -->
+    <node pkg="iliar_solution" exec="autopilot" name="autopilot_node" output="screen">
+        <param name="model_name" value="$(var onnx_filename)"/>
+    </node>
+
+</launch>

@@ -1,0 +1,7 @@
+<launch>
+    <!-- Lancer Rviz avec la configuration nécessaire -->
+	<node pkg="rviz2" exec="rviz2" 
+	  args=" --display-config  $(find-pkg-share iliar_solution)/config/gui.rviz" 
+          output="screen"/>
+</launch>
+
