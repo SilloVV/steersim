@@ -1,4 +1,4 @@
-# ILIAR- Projet Véhicule Autonome
+# Projet Véhicule Autonome
 
 #### Ce projet consiste à mettre à contrôler l'angle de braquage d'un véhicule simulé sur un simulateur Gazebo grâce à la création d'un dataset et d'un modèle entrainé à l'aide de Pytorch. 
 
