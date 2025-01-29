@@ -149,9 +149,6 @@ Cela ne permet de mettre en place :
 Pour le contrôleur, nous créons un nœud autopilot.py qui permet de contrôler un véhicule robotisé en utilisant un modèle pré-entrainé basé sur les images des caméras du véhicule. Ce nœud a les fonctionnalités suivantes :
 
 
-![Schéma mise en place du multiplexeur](images_readme/img_mux.png)
-
-
 ### Souscriptions (contrôleur)
 - **`/audibot/left_camera/image_raw/compressed`** : Reçoit les images de la caméra gauche du véhicule.
 - **`/audibot/front_camera/image_raw/compressed`** : Reçoit les images de la caméra avant du véhicule.
@@ -182,6 +179,7 @@ Le **CommandMuxNode** est un nœud qui gère le multiplexage des commandes entre
 
 Le nœud gère la réception de ces commandes, puis choisit la commande à publier en fonction du temps écoulé depuis la dernière commande de téléopération. Si la commande de téléopération est récente (moins d'une seconde), elle est utilisée. Sinon, les commandes du pilotage automatique prennent le relais.
 
+![Schéma mise en place du multiplexeur](images_readme/img_mux.png)
 ### Redirection des publishers :
 
 Pour cela, les commandes de chaque noeuds sont redirigées vers des topics spécifiques :
